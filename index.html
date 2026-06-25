@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An interactive presentation slide deck exploring the marvels of Jumping Spiders (Salticidae), including Peacock Spiders, intelligence, eye anatomy, and physical scale.">
+  <title>Salticidae: The Marvel of Jumping Spiders</title>
+  
+  <!-- Google Fonts for premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Presentation Application Wrapper -->
+  <div id="app-container" class="audience-view">
+    
+    <!-- Top Utility Navigation Bar -->
+    <header class="app-header">
+      <div class="logo">
+        <span class="logo-accent">Salticidae:</span> The Jumping Spiders
+      </div>
+      <div class="header-controls">
+        <button id="toggle-view-btn" class="control-btn accent-btn" title="Toggle between presentation and presenter notes view">
+          <svg class="btn-icon" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zM7 10h2v7H7zm4-3h2v10h-2zm4 6h2v4h-2z"/></svg>
+          <span>Presenter Mode</span>
+        </button>
+        <button id="fullscreen-btn" class="control-btn" title="Enter Fullscreen Mode">
+          <svg class="btn-icon" viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Presentation Workspace -->
+    <main class="presentation-workspace">
+      
+      <!-- Slide Container (Left/Main Side) -->
+      <section class="slides-container" aria-label="Presentation Slides">
+        <!-- Progress Bar -->
+        <div class="progress-bar-container">
+          <div id="slides-progress" class="progress-bar" style="width: 16.66%;"></div>
+        </div>
+
+        <!-- SLIDE 1: TITLE SLIDE -->
+        <article class="slide active-slide" id="slide-1" data-index="0">
+          <div class="slide-content title-layout">
+            <div class="title-text-group">
+              <span class="slide-tag">Family Salticidae</span>
+              <h1>The Marvel of Jumping Spiders</h1>
+              <p class="subtitle">Miniature Hunters with Extraordinary Minds</p>
+              <div class="intro-stats">
+                <div class="stat-card">
+                  <span class="stat-num">6,000+</span>
+                  <span class="stat-lbl">Species Worldwide</span>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-num">13%</span>
+                  <span class="stat-lbl">Of All Spider Species</span>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-num">50x</span>
+                  <span class="stat-lbl">Body Length Jumping Power</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="slide-visual">
+              <div class="pulsing-eyes-graphic" id="interactive-eyes-pulse">
+                <div class="retina-container">
+                  <div class="main-eye left-eye">
+                    <div class="pupil"></div>
+                  </div>
+                  <div class="main-eye right-eye">
+                    <div class="pupil"></div>
+                  </div>
+                </div>
+                <div class="secondary-eyes">
+                  <div class="side-eye far-left"></div>
+                  <div class="side-eye mid-left"></div>
+                  <div class="side-eye mid-right"></div>
+                  <div class="side-eye far-right"></div>
+                </div>
+              </div>
+              <div class="image-showcase tall-image-showcase">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Female_Jumping_Spider_-_Phidippus_regius_-_Florida.jpg" alt="Regal Jumping Spider Phidippus regius portrait" class="slide-img">
+                <div class="img-caption"><em>Phidippus regius</em> (Regal Jumping Spider) &copy; Thomas Shahan (CC-BY-SA 2.0)</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SLIDE 2: PEACOCK SPIDER (MARATUS) -->
+        <article class="slide" id="slide-2" data-index="1">
+          <div class="slide-content split-layout">
+            <div class="slide-text">
+              <span class="slide-tag">Genus Maratus</span>
+              <h2>The Peacock Spider</h2>
+              <h3>High-Stakes Courtship & Color</h3>
+              <ul>
+                <li><strong>Miniature Performers:</strong> Tiny Australian spiders measuring only 4-5 mm in body length.</li>
+                <li><strong>Multi-Modal Rituals:</strong> Courtship combines ground drum vibrations, leg waves, and spectacular visual displays.</li>
+                <li><strong>Abdominal Flaps:</strong> Male raises and expands a colorful, iridescent fan of reds, blues, and oranges.</li>
+                <li><strong>Extreme Sexual Selection:</strong> If the female is unimpressed, the male is attacked and consumed.</li>
+              </ul>
+            </div>
+            
+            <div class="slide-visual">
+              <div class="interactive-card">
+                <div class="video-wrapper">
+                  <video id="courtship-video" class="slide-video" loop muted playsinline>
+                    <source src="staying_alive.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+                
+                <div class="widget-controls">
+                  <button id="dance-trigger-btn" class="widget-btn">
+                    <svg viewBox="0 0 24 24" id="play-pause-icon"><path d="M8 5v14l11-7z"/></svg>
+                    <span>Trigger Courtship Dance</span>
+                  </button>
+                </div>
+              </div>
+              
+            </div>
+          </div>
+        </article>
+
+        <!-- SLIDE 3: COGNITION & INTELLIGENCE -->
+        <article class="slide" id="slide-3" data-index="2">
+          <div class="slide-content split-layout">
+            <div class="slide-text">
+              <span class="slide-tag">Genus Portia</span>
+              <h2>The Tiny Strategist</h2>
+              <h3>Cognitive Complexity & Planning</h3>
+              <ul>
+                <li><strong>Planned Detours:</strong> The genus <em>Portia</em> maps out indirect paths to prey, even navigating out of sight.</li>
+                <li><strong>Object Permanence:</strong> Retains a mental map of prey and obstacles when they are no longer visible.</li>
+                <li><strong>Aggressive Mimicry:</strong> Plucks web strings at specific frequencies to deceive resident spiders.</li>
+                <li><strong>Expectancy Violation:</strong> Can count items and hesitates if numbers change behind barriers.</li>
+              </ul>
+            </div>
+            
+            <div class="slide-visual">
+              <div class="interactive-card">
+                <div class="detour-maze-container">
+                  <!-- SVG Detour Puzzle layout -->
+                  <svg id="detour-svg" viewBox="0 0 400 250" class="maze-graphic">
+                    <!-- Branches/Path lines -->
+                    <path class="maze-path" d="M 50,200 L 200,200 L 200,100 L 350,100" />
+                    <path class="maze-path detour" d="M 200,200 L 120,150 L 120,60 L 350,60 L 350,100" />
+                    
+                    <!-- Obstacle / Barrier -->
+                    <rect x="230" y="85" width="20" height="70" class="maze-barrier" rx="5" />
+                    <text x="240" y="125" class="barrier-text" text-anchor="middle">Obstructed View</text>
+                    
+                    <!-- Web and Prey -->
+                    <circle cx="350" cy="100" r="15" class="prey-web" />
+                    <circle cx="350" cy="100" r="4" class="prey-node" />
+                    <text x="350" y="80" class="map-label">Prey Spider</text>
+                    
+                    <!-- Portia Spider Node -->
+                    <g id="portia-node" transform="translate(50,200)">
+                      <circle cx="0" cy="0" r="8" class="spider-node" />
+                      <line x1="-12" y1="-8" x2="12" y2="8" stroke="var(--emerald)" stroke-width="2" />
+                      <line x1="-12" y1="8" x2="12" y2="-8" stroke="var(--emerald)" stroke-width="2" />
+                      <text x="0" y="-14" class="map-label">Portia</text>
+                    </g>
+                  </svg>
+                  
+                  <div class="detour-step-desc" id="detour-step-txt">
+                    Step 1: Portia spots the prey from a distance. Direct attack is too dangerous.
+                  </div>
+                </div>
+                
+                <div class="widget-controls">
+                  <button id="detour-prev-btn" class="widget-btn mini-btn" disabled>Back</button>
+                  <button id="detour-next-btn" class="widget-btn">
+                    <span>Next Detour Step</span>
+                    <svg viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+                  </button>
+                </div>
+              </div>
+              
+              <div class="image-showcase tall-image-showcase">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Portia_fimbriata_(15857541765).jpg" alt="Portia fimbriata spider close up macro photo" class="slide-img">
+                <div class="img-caption"><em>Portia fimbriata</em> close up &copy; Bryce McQuillan (CC-BY-SA 2.0)</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SLIDE 4: COGNITIVE SCALE & COMPARATIVE INTELLIGENCE -->
+        <article class="slide" id="slide-4" data-index="3">
+          <div class="slide-content split-layout">
+            <div class="slide-text">
+              <span class="slide-tag">Cognitive Scale</span>
+              <h2>Comparative Intelligence</h2>
+              <h3>Pinhead Brains matching Vertebrate Minds</h3>
+              <ul>
+                <li><strong>Mammal-Like Cognition:</strong> Displays <em>object permanence</em> comparable to cats and dogs—remembering and tracking prey that is completely hidden from view.</li>
+                <li><strong>Avian-Like Planning:</strong> Executes planned detours that match the spatial route-planning abilities of crows and other highly intelligent birds.</li>
+                <li><strong>Outwitting Web Spiders:</strong> Actively deceives web-building spiders through trial-and-error mimicry, plucking webs to lure them out.</li>
+                <li><strong>Superior to Simple Reflexes:</strong> Unlike reactive predators like frogs that snap purely by reflex, <em>Portia</em> scans, plans, and adapts its strategy.</li>
+              </ul>
+            </div>
+            
+            <div class="slide-visual">
+              <div class="interactive-card">
+                <div class="comparison-widget-container">
+                  <span class="widget-title">Cognitive Comparisons</span>
+                  <div class="comparison-layout">
+                    <!-- Navigation sidebar -->
+                    <div class="comp-selector">
+                      <button class="comp-tab active-tab" data-comp="cats-dogs">Cats & Dogs</button>
+                      <button class="comp-tab" data-comp="corvids">Birds & Corvids</button>
+                      <button class="comp-tab" data-comp="frogs">Frogs</button>
+                      <button class="comp-tab" data-comp="web-spiders">Web Spiders</button>
+                      <button class="comp-tab" data-comp="insects">Common Insects</button>
+                    </div>
+                    <!-- Comparison Content Box -->
+                    <div class="comp-content-box" id="comp-details-box">
+                      <!-- Default state: Cats & Dogs -->
+                      <div class="comp-header">
+                        <span class="comp-badge peer-badge">Cognitive Peer</span>
+                        <h4>Cats & Dogs</h4>
+                      </div>
+                      <p class="comp-desc">Jumping spiders share the ability to form mental models of objects that have gone out of view, a milestone known as <strong>Object Permanence</strong> that dogs and cats exhibit.</p>
+                      <div class="comp-comparison-bar">
+                        <div class="comp-bar-item">
+                          <span>Portia Spider</span>
+                          <span class="comp-status">Mental Mapping</span>
+                        </div>
+                        <div class="comp-bar-item">
+                          <span>Mammal Peer</span>
+                          <span class="comp-status">Mental Mapping</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="image-showcase tall-image-showcase">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Portia_fimbriata_(15235249464).jpg" alt="Portia fimbriata close up macro photo" class="slide-img">
+                <div class="img-caption"><em>Portia fimbriata</em> on leaf &copy; Bryce McQuillan (CC-BY-SA 2.0)</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SLIDE 5: EYE ANATOMY -->
+        <article class="slide" id="slide-5" data-index="4">
+          <div class="slide-content split-layout">
+            <div class="slide-text">
+              <span class="slide-tag">Sensory Biology</span>
+              <h2>The Telephoto Vision</h2>
+              <h3>Depth-from-Defocus Mechanism</h3>
+              <ul>
+                <li><strong>Telephoto Cylinder:</strong> Massive principal eyes use a long tube lens structure spanning deep inside the head.</li>
+                <li><strong>Tiered Retinas:</strong> A staircase structure containing four layers of photoreceptor cells.</li>
+                <li><strong>Chromatic Blur:</strong> Lens dispersion bends green light differently than red light, focusing green sharply only on the deepest layer.</li>
+                <li><strong>Monocular Depth:</strong> Distance is calculated in a single eye by comparing the blur differences between retina layers.</li>
+              </ul>
+            </div>
+            
+            <div class="slide-visual">
+              <div class="interactive-card">
+                <div class="eye-sim-container">
+                  <div class="optic-grid">
+                    <!-- Lens representation -->
+                    <div class="optic-lens">Lens</div>
+                    
+                    <!-- Tubular eye container -->
+                    <div class="lens-tube">
+                      <div class="light-ray-green"></div>
+                      
+                      <!-- Tiered Retina representation -->
+                      <div class="tiered-retina">
+                        <div class="retina-layer layer-2" id="retina-layer-2">
+                          <span class="layer-lbl">Layer 2 (Green Defocused)</span>
+                          <div class="projection-spot blurred"></div>
+                        </div>
+                        <div class="retina-layer layer-1" id="retina-layer-1">
+                          <span class="layer-lbl">Layer 1 (Green Sharp)</span>
+                          <div class="projection-spot sharp"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="depth-desc" id="eye-defocus-desc">
+                    Green light focuses sharply on Layer 1, but is blurred on Layer 2. The brain compares these to calculate distance!
+                  </div>
+                </div>
+                
+                <div class="widget-controls flex-col">
+                  <div class="slider-wrapper">
+                    <label for="defocus-range">Prey Distance:</label>
+                    <input type="range" id="defocus-range" min="1" max="10" value="5" step="1">
+                  </div>
+                  <div class="toggle-wrapper">
+                    <button id="toggle-light-btn" class="widget-btn">
+                      <span>Switch to Red Light</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="image-showcase">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Anterior_Median_and_Anterior_Lateral_Eyes_of_a_Phidippus_princeps_Jumping_Spider.jpg" alt="Macro close-up of jumping spider eyes" class="slide-img">
+                <div class="img-caption">Macro of Anterior eyes of <em>Phidippus princeps</em> &copy; Thomas Shahan (CC-BY-SA 2.0)</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SLIDE 6: TRANSPARENT SPIDER EYE MOVEMENT -->
+        <article class="slide" id="slide-6" data-index="5">
+          <div class="slide-content split-layout">
+            <div class="slide-text">
+              <span class="slide-tag">Visual Evidence</span>
+              <h2>Retinal Movement</h2>
+              <h3>Seeing the Telephoto Tubes in Action</h3>
+              <ul>
+                <li><strong>Transparent Exoskeleton:</strong> Certain jumping spiders (like transparent hatchlings or specific translucent species) allow a direct look inside their heads.</li>
+                <li><strong>Mobile Retinas:</strong> Because the outer lens is fixed, the spider moves the retinas at the back of its long eye tubes to shift its point of focus.</li>
+                <li><strong>Dynamic Tracking:</strong> Watch as the long, dark ocular tubes swing left, right, and rotate independently to track movement and inspect the environment.</li>
+              </ul>
+            </div>
+            
+            <div class="slide-visual">
+              <div class="interactive-card">
+                <div class="video-wrapper">
+                  <video id="eyes-video" class="slide-video" loop muted playsinline controls>
+                    <source src="eyes.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+                <div class="video-link-caption">
+                  <span>Close-Up: Moving Retinas in Transparent Jumping Spider</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SLIDE 7: PHYSICAL SCALE -->
+        <article class="slide" id="slide-7" data-index="6">
+          <div class="slide-content split-layout">
+            <div class="slide-text">
+              <span class="slide-tag">Scale & Scale</span>
+              <h2>Physical Scale</h2>
+              <h3>From Grains of Rice to Giants</h3>
+              <ul>
+                <li><strong>Neon Genus (1 mm):</strong> Smallest jumping spiders, found in leaf litter, the size of a pinhead.</li>
+                <li><strong>Phidippus Genus (15 mm):</strong> The heavy-bodied Regal Jumping Spiders, standard North American giants.</li>
+                <li><strong>Hyllus giganteus (25 mm):</strong> The largest species, native to Southeast Asia, thick and heavy.</li>
+                <li><strong>Scale Metrics:</strong> Measured strictly by body length, as legs are highly compact and muscular.</li>
+              </ul>
+            </div>
+            
+            <div class="slide-visual">
+              <div class="interactive-card">
+                <div class="scale-image-container">
+                  <img id="scale-gallery-img" src="peacock_spider.webp" alt="Jumping spider scale comparison" class="scale-gallery-img-single">
+                </div>
+                
+                <div class="scale-info-card" id="scale-img-caption">
+                  <strong>Small Range (1–5 mm):</strong> These micro-scale jumping spiders live in leaf litter, hunting microscopic insects. Many are smaller than a grain of rice.
+                </div>
+                
+                <div class="widget-controls">
+                  <button id="scale-prev-btn" class="widget-btn mini-btn" disabled>Back</button>
+                  <button id="scale-next-btn" class="widget-btn">
+                    <span>Next Size</span>
+                    <svg viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SLIDE 8: CONCLUSION -->
+        <article class="slide" id="slide-8" data-index="7">
+          <div class="slide-content split-layout">
+            <div class="slide-text">
+              <span class="slide-tag">Summary</span>
+              <h2>Summary & Conclusion</h2>
+              <h3>A Masterpiece of Nature</h3>
+              <ul>
+                <li><strong>High Performance in Small Packages:</strong> Extreme cognitive abilities and complex vision inside tiny body envelopes.</li>
+                <li><strong>Ecological Stewards:</strong> Crucial predatory role, checking insect populations without constructing webs.</li>
+                <li><strong>Robotic Inspiration:</strong> Modeling miniature lenses after their depth-defocus optics, and hydraulic actuation after their jumping legs.</li>
+                <li><strong>Ecosystem Value:</strong> Vital insect control and friendly, photogenic ambassadors for the arachnid world.</li>
+              </ul>
+              <div class="credits-box">
+                <h4>Presentation Resources & Image Attributions:</h4>
+                <p>Images via Wikimedia Commons under Creative Commons licensing. Credits to Thomas Shahan (Regal spider, macro eye focus) and Jurgen Otto (Maratus volans dance).</p>
+              </div>
+            </div>
+            
+            <div class="slide-visual">
+              <div class="image-showcase final-showcase">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/MalePeacockSpider.jpg" alt="Male Peacock Spider Maratus volans display" class="slide-img">
+                <div class="img-caption">Male <em>Maratus volans</em> displaying &copy; Jurgen Otto (CC-BY-SA 2.0)</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Slide Controls Floating HUD -->
+        <nav class="slides-navigation-hud" aria-label="Slide Controls">
+          <button id="prev-slide-btn" class="nav-btn" disabled aria-label="Previous Slide">
+            <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+          </button>
+          
+          <div id="slide-indicator" class="slide-number">Slide 1 of 8</div>
+          
+          <button id="next-slide-btn" class="nav-btn" aria-label="Next Slide">
+            <svg viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+          </button>
+        </nav>
+      </section>
+
+      <!-- Presenter Notes Sidebar (Split Screen View) -->
+      <aside class="presenter-notes-sidebar" aria-label="Presenter Speaker Notes">
+        <div class="presenter-sidebar-header">
+          <h3>Speaker Script</h3>
+          <div class="timer-widget">
+            <svg class="timer-icon" viewBox="0 0 24 24"><path d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10 10-4.47 10-10S17.53 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+            <span id="timer-display">00:00</span>
+            <button id="timer-toggle-btn" class="timer-control-btn" title="Start/Pause presentation timer">Start</button>
+            <button id="timer-reset-btn" class="timer-control-btn" title="Reset timer">Reset</button>
+          </div>
+        </div>
+        
+        <div class="presenter-notes-content" id="notes-content-box">
+          <!-- Dynamically populated speaker script goes here -->
+        </div>
+      </aside>
+
+    </main>
+  </div>
+
+  <!-- Application logic -->
+  <script src="app.js"></script>
+</body>
+</html>
